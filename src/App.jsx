@@ -1,80 +1,90 @@
-import styles from './app.module.css';
-import data from './data.json';
-import { useState } from 'react'
+import { useState } from 'react';
+import styles from'./app.module.css';
 
-export const App = () => {
-	const [steps, setSteps] = useState(data)
-	const [activeIndex, setActiveIndex] = useState(0)
+export function App() {
+  const [display, setDisplay] = useState('0');
+  const [firstNumber, setFirstNumber] = useState(null);
+  const [operation, setOperation] = useState(null);
 
-	const isFirstStep = activeIndex === 0
-	const isLastStep = activeIndex === steps.length - 1
+  const handleNumber = (num) => {
+    if (display === '0' && num !== '0') {
+      setDisplay(num);
+    } else if (display !== '0') {
+      setDisplay(display + num);
+    }
+  };
 
-	const clickBack = () => {
-		if(!isFirstStep) {
-			setActiveIndex(prev => prev - 1)
-		}
-  	}
+  const handleOperation = (op) => {
+    if (op === 'C') {
+      setDisplay('0');
+      setFirstNumber(null);
+      setOperation(null);
+      return;
+    }
 
-	const clickForward = () => {
-		if(!isLastStep) {
-			setActiveIndex(prev => prev + 1)
-		}
-  	}
+    if (op === '=') {
+      if (firstNumber && operation) {
+        const result = calculate(firstNumber, display, operation);
+        setDisplay(result.toString());
+      }
+      setFirstNumber(null);
+      setOperation(null);
+      return;
+    }
 
-	const startFromBeginning = () => {
-		setActiveIndex(0)
-	}
+    setFirstNumber(display);
+    setOperation(op);
+    setDisplay('0');
+  };
 
-	const selectStep = (index) => {
-		setActiveIndex(index)
-	}
+  const calculate = (a, b, op) => {
+    const numA = parseInt(a);
+    const numB = parseInt(b);
 
-	return (
-		<div className={styles.container}>
-			<div className={styles.card}>
-				<h1>Инструкция по готовке пельменей</h1>
-				<div className={styles.steps}>
-					<div className={styles['steps-content']}>
-						{steps[activeIndex].content}
-					</div>
+    switch(op) {
+      case '+': return numA + numB;
+      case '-': return numA - numB;
+      default: return numB;
+    }
+  };
 
-					<ul className={styles['steps-list']}>
-						{steps.map((step, index) => (
-							<li
-								key={step.id}
-								className={
-									styles['steps-item'] +
-									(index <= activeIndex ? ' ' + styles.done : '') +
-									(index === activeIndex ? ' ' + styles.active : '')
-								}
-							>
-								<button
-									className={styles['steps-item-button']}
-									onClick={() => selectStep(index)}
-								>
-									{index + 1}
-								</button>
-								{step.title}
-							</li>
-						))}
-					</ul>
+    return (
+    <div className={styles['calculator-container']}>
+      <div className={styles.calculator}>
+        <div className={styles.display}>{display}</div>
 
-					<div className={styles['buttons-container']}>
-						<button
-							className={styles.button}
-							onClick={clickBack}
-							disabled={isFirstStep}
-						>Назад
-						</button>
-						<button
-							className={styles.button}
-							onClick={isLastStep ? startFromBeginning : clickForward}
-						>
-							{isLastStep ? 'Начать сначала' : 'Далее'}
-						</button>
-					</div>
-				</div>
-			</div>
-		</div>
-	)
-};
+        <div className={styles['buttons-grid']}>
+          {/* Первая строка */}
+          <div className={styles['button-row']}>
+            <button className={styles.btn} onClick={() => handleNumber('7')}>7</button>
+            <button className={styles.btn} onClick={() => handleNumber('8')}>8</button>
+            <button className={styles.btn} onClick={() => handleNumber('9')}>9</button>
+            <button className={`${styles.btn} ${styles.operation}`} onClick={() => handleOperation('+')}>+</button>
+          </div>
+
+          {/* Вторая строка */}
+          <div className={styles['button-row']}>
+            <button className={styles.btn} onClick={() => handleNumber('4')}>4</button>
+            <button className={styles.btn} onClick={() => handleNumber('5')}>5</button>
+            <button className={styles.btn} onClick={() => handleNumber('6')}>6</button>
+            <button className={`${styles.btn} ${styles.operation}`} onClick={() => handleOperation('-')}>-</button>
+          </div>
+
+          {/* Третья строка */}
+          <div className={styles['button-row']}>
+            <button className={styles.btn} onClick={() => handleNumber('1')}>1</button>
+            <button className={styles.btn} onClick={() => handleNumber('2')}>2</button>
+            <button className={styles.btn} onClick={() => handleNumber('3')}>3</button>
+            <button className={`${styles.btn} ${styles.equals}`} onClick={() => handleOperation('=')}>=</button>
+          </div>
+
+          {/* Четвертая строка */}
+          <div className={styles['button-row']}>
+            <button className={`${styles.btn} ${styles.zero}`} onClick={() => handleNumber('0')}>0</button>
+            <button className={`${styles.btn} ${styles.clear}`} onClick={() => handleOperation('C')}>C</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

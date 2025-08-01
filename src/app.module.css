@@ -1,85 +1,79 @@
-.container {
-	text-align: center;
-	max-width: 950px;
-	margin: 0 auto;
-}
-
-.buttons-container {
+.calculator-container {
 	display: flex;
 	justify-content: center;
-	gap: 10px;
+	align-items: center;
+	min-height: 100vh;
+	background-color: #f5f5f5;
 }
 
-.button {
-	padding: 0.5em 0.75em;
-	background-color: hsl(
-		var(--accent-color-hue),
-		var(--accent-color-saturation),
-		92%
-	);
-	font-size: 18px;
-	border: none;
-	transition: background-color 0.15s ease;
+.calculator {
+	width: 260px;
+	background: #2d2d2d;
+	border-radius: 12px;
+	padding: 20px;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
-.button:hover {
-	background-color: hsl(
-		var(--accent-color-hue),
-		var(--accent-color-saturation),
-		87%
-	);
-}
-
-.button:disabled {
-	background-color: var(--disabled-color);
-}
-
-.steps-content {
-	margin-bottom: 30px;
-	min-height: 100px;
-	border: 2px solid
-		hsl(var(--accent-color-hue), var(--accent-color-saturation), 92%);
-	border-radius: 15px;
-	padding: 15px 20px;
-}
-
-.steps-list {
-	list-style: none;
-	margin: 0;
-	margin-bottom: 30px;
-	padding: 0;
+.display {
+	height: 60px;
+	margin-bottom: 20px;
+	padding: 0 15px;
+	background: #3a3a3a;
+	border-radius: 8px;
 	display: flex;
-	justify-content: space-between;
-	gap: 15px;
+	align-items: center;
+	justify-content: flex-end;
+	font-size: 32px;
+	font-weight: bold;
+	color: white;
+	font-family: "Segoe UI", sans-serif;
 }
 
-.steps-item {
+.buttons-grid {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	flex: 1 1 0px;
-	font-size: 0.75rem;
+	gap: 12px;
 }
 
-.steps-item-button {
-	cursor: pointer;
-	border-radius: 50%;
-	padding: 0.75rem 1rem;
-	background: #cccccc;
+.button-row {
+	display: flex;
+	gap: 12px;
+}
+
+.btn {
+	width: 50px;
+	height: 50px;
 	border: none;
-	margin-bottom: 0.25rem;
-}
-
-.steps-item.active .steps-item-button,
-.steps-item.done .steps-item-button {
-	background: hsl(
-		var(--accent-color-hue),
-		var(--accent-color-saturation),
-		92%
-	);
-}
-
-.steps-item.active,
-.steps-item.active .steps-item-button {
+	border-radius: 8px;
+	font-size: 22px;
 	font-weight: bold;
+	cursor: pointer;
+	transition: all 0.2s;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	background: #4a4a4a;
+}
+
+.btn:hover {
+	opacity: 0.9;
+	transform: scale(1.05);
+}
+
+.zero {
+	width: 112px;
+}
+
+.operation {
+	background: #ff9500;
+}
+
+.equals {
+	background: #27ae60;
+}
+
+.clear {
+	background: #e74c3c;
+	width: 112px;
 }
