@@ -2,89 +2,76 @@ import { useState } from 'react';
 import styles from'./app.module.css';
 
 export function App() {
-  const [display, setDisplay] = useState('0');
-  const [firstNumber, setFirstNumber] = useState(null);
-  const [operation, setOperation] = useState(null);
+	const [display, setDisplay] = useState('0')
+	const [operand, setOperand] = useState('')
+	const [currentOperator, setcurrentOperator] = useState()
 
-  const handleNumber = (num) => {
-    if (display === '0' && num !== '0') {
-      setDisplay(num);
-    } else if (display !== '0') {
-      setDisplay(display + num);
-    }
-  };
+	const num = [7, 8, 9, 4, 5, 6, 1, 2, 3, 0]
 
-  const handleOperation = (op) => {
-    if (op === 'C') {
-      setDisplay('0');
-      setFirstNumber(null);
-      setOperation(null);
-      return;
-    }
+	const digit = num.map((element, index) => {
+		if (element === 0) {
+			return(
+				<button key = {index} className={styles.buttonZero} onClick={() => click(element)}>{element}</button>
+			)
+		} else {
+			return (
+				<button key = {index} className={styles.button} onClick={() => click(element)}>{element}</button>
+			)
+		}
+	})
 
-    if (op === '=') {
-      if (firstNumber && operation) {
-        const result = calculate(firstNumber, display, operation);
-        setDisplay(result.toString());
-      }
-      setFirstNumber(null);
-      setOperation(null);
-      return;
-    }
+	const clear = () => {setDisplay('0')}
 
-    setFirstNumber(display);
-    setOperation(op);
-    setDisplay('0');
-  };
+	const click = (num) => {
+		if (display.length === 1 && display === '0' && num === 0) {
+			return
+		} else {
+			if(display === '0') {
+				setDisplay('' + String(num))
+			} else {
+			setDisplay(display + String(num))
+			}
+		}
+	}
 
-  const calculate = (a, b, op) => {
-    const numA = parseInt(a);
-    const numB = parseInt(b);
+	const handleOperator = (operator) => {
 
-    switch(op) {
-      case '+': return numA + numB;
-      case '-': return numA - numB;
-      default: return numB;
-    }
-  };
+		switch (operator) {
+			case '+' :
+						setOperand(Number(display))
+						setcurrentOperator('+')
+						setDisplay('0')
+				break;
+			case '-' : setOperand(Number(display))
+						setcurrentOperator('-')
+						setDisplay('0')
+				break;
+			case '=' : 	if(currentOperator === '+') {
+						setDisplay(operand + Number(display))
+						} else if((currentOperator === '-')) {
+							setDisplay(operand - Number(display))
+						}
+				break;
+			default:
+				break;
+		}
+	}
 
-    return (
-    <div className={styles['calculator-container']}>
-      <div className={styles.calculator}>
-        <div className={styles.display}>{display}</div>
-
-        <div className={styles['buttons-grid']}>
-          {/* Первая строка */}
-          <div className={styles['button-row']}>
-            <button className={styles.btn} onClick={() => handleNumber('7')}>7</button>
-            <button className={styles.btn} onClick={() => handleNumber('8')}>8</button>
-            <button className={styles.btn} onClick={() => handleNumber('9')}>9</button>
-            <button className={`${styles.btn} ${styles.operation}`} onClick={() => handleOperation('+')}>+</button>
-          </div>
-
-          {/* Вторая строка */}
-          <div className={styles['button-row']}>
-            <button className={styles.btn} onClick={() => handleNumber('4')}>4</button>
-            <button className={styles.btn} onClick={() => handleNumber('5')}>5</button>
-            <button className={styles.btn} onClick={() => handleNumber('6')}>6</button>
-            <button className={`${styles.btn} ${styles.operation}`} onClick={() => handleOperation('-')}>-</button>
-          </div>
-
-          {/* Третья строка */}
-          <div className={styles['button-row']}>
-            <button className={styles.btn} onClick={() => handleNumber('1')}>1</button>
-            <button className={styles.btn} onClick={() => handleNumber('2')}>2</button>
-            <button className={styles.btn} onClick={() => handleNumber('3')}>3</button>
-            <button className={`${styles.btn} ${styles.equals}`} onClick={() => handleOperation('=')}>=</button>
-          </div>
-
-          {/* Четвертая строка */}
-          <div className={styles['button-row']}>
-            <button className={`${styles.btn} ${styles.zero}`} onClick={() => handleNumber('0')}>0</button>
-            <button className={`${styles.btn} ${styles.clear}`} onClick={() => handleOperation('C')}>C</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+	return (
+		<>
+			<div className={styles.windowCalc}>
+				<div className={styles.inputDisplay}>{display}
+					</div>
+						<div className={styles.buttons}>
+							<div className={styles.buttonsContainer}>{digit}</div>
+							<div className={styles.operatorContauner}>
+								<button className={styles.operator} onClick={() => handleOperator('+')}>+</button>
+								<button className={styles.operator}onClick={() => handleOperator('-')}>-</button>
+								<button className={styles.operator} onClick={clear}>C</button>
+								<button className={styles.operator}onClick={() => handleOperator('=')}>=</button>
+							</div>
+					</div>
+				</div>
+		</>
+	)
 }
